@@ -1,26 +1,268 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --tea-red: #7a0f16;
+  --tea-red-deep: #5c0b11;
+  --tea-red-soft: #9a2a32;
+  --tea-cream: #f4e7d3;
+  --tea-cream-soft: #faf3e8;
+  --tea-cream-dark: #e8d4b8;
+  --tea-gold: #c5a059;
+  --tea-gold-light: #d4af37;
+  --tea-ink: #2a1518;
+  --tea-muted: #6b4a4e;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-tea-red: var(--tea-red);
+  --color-tea-red-deep: var(--tea-red-deep);
+  --color-tea-red-soft: var(--tea-red-soft);
+  --color-tea-cream: var(--tea-cream);
+  --color-tea-cream-soft: var(--tea-cream-soft);
+  --color-tea-cream-dark: var(--tea-cream-dark);
+  --color-tea-gold: var(--tea-gold);
+  --color-tea-gold-light: var(--tea-gold-light);
+  --color-tea-ink: var(--tea-ink);
+  --color-tea-muted: var(--tea-muted);
+  --font-sans: var(--font-iran-sans);
+  --font-display: var(--font-cormorant);
+  --font-script: var(--font-great-vibes);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--tea-cream);
+  color: var(--tea-ink);
+  font-family: var(--font-iran-sans), Tahoma, sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--tea-red) 25%, transparent);
+  color: var(--tea-ink);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes soft-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes gold-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+  }
+  40% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(1.1);
+  }
+}
+
+@keyframes hero-ken {
+  0% {
+    transform: scale(1.05) translate(0, 0);
+  }
+  100% {
+    transform: scale(1.14) translate(-1.5%, 1%);
+  }
+}
+
+@keyframes hero-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+@keyframes hero-ring {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 0.75;
+  }
+}
+
+@keyframes scroll-nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.9s ease-out both;
+}
+
+.animate-fade-up-delay {
+  animation: fade-up 0.9s ease-out 0.18s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fade-up 0.9s ease-out 0.36s both;
+}
+
+.animate-fade-up-delay-3 {
+  animation: fade-up 1s ease-out 0.52s both;
+}
+
+.animate-soft-float {
+  animation: soft-float 5s ease-in-out infinite;
+}
+
+.animate-hero-ken {
+  animation: hero-ken 28s ease-in-out infinite alternate;
+}
+
+.animate-hero-glow {
+  animation: hero-glow 5s ease-in-out infinite;
+}
+
+.animate-hero-ring {
+  animation: hero-ring 6s ease-in-out infinite;
+}
+
+.animate-scroll-nudge {
+  animation: scroll-nudge 2.2s ease-in-out infinite;
+}
+
+.gold-text {
+  background: linear-gradient(
+    110deg,
+    #a8893d 0%,
+    #d4af37 35%,
+    #f0e2b0 50%,
+    #d4af37 65%,
+    #a8893d 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gold-shimmer 6s linear infinite;
+}
+
+.ornament-line {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--tea-gold),
+    transparent
+  );
+}
+
+.hero-mesh {
+  background:
+    radial-gradient(
+      ellipse 80% 60% at 70% 40%,
+      color-mix(in srgb, var(--tea-red-soft) 35%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 40% at 20% 80%,
+      color-mix(in srgb, var(--tea-gold) 12%, transparent),
+      transparent 65%
+    ),
+    linear-gradient(165deg, var(--tea-red) 0%, var(--tea-red-deep) 100%);
+}
+
+.hero-vignette {
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 50% 45%,
+      transparent 20%,
+      color-mix(in srgb, var(--tea-red-deep) 55%, transparent) 100%
+    ),
+    linear-gradient(
+      to top,
+      var(--tea-red-deep) 0%,
+      transparent 42%
+    );
+}
+
+.hero-arch {
+  background:
+    radial-gradient(
+      ellipse 55% 70% at 50% 48%,
+      color-mix(in srgb, var(--tea-cream) 12%, transparent) 0%,
+      transparent 70%
+    );
+}
+
+.cream-texture {
+  background-color: var(--tea-cream);
+  background-image:
+    radial-gradient(
+      circle at 12% 18%,
+      color-mix(in srgb, var(--tea-gold) 8%, transparent),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 88% 12%,
+      color-mix(in srgb, var(--tea-red) 5%, transparent),
+      transparent 38%
+    );
+}
+
+.steam-dot::before,
+.steam-dot::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tea-cream) 55%, transparent);
+  animation: steam 2.8s ease-out infinite;
+}
+
+.steam-dot::before {
+  right: 42%;
+  animation-delay: 0.3s;
+}
+
+.steam-dot::after {
+  right: 52%;
+  animation-delay: 0.9s;
 }
